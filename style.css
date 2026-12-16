@@ -1,0 +1,189 @@
+/* ===== Schrift ===== */
+@font-face {
+  font-family: "Uncut Sans";
+  src: url("fonts/UncutSans-Regular.woff2") format("woff2"),
+       url("fonts/UncutSans-Regular.woff") format("woff"),
+       url("fonts/UncutSans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Uncut Sans";
+  src: url("fonts/UncutSans-RegularItalic.woff2") format("woff2"),
+       url("fonts/UncutSans-RegularItalic.woff") format("woff"),
+       url("fonts/UncutSans-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Compagnon";
+  src: url("fonts/Compagnon-Roman.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cooper BT";
+  src: url("fonts/cooper-bt-light.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cooper BT";
+  src: url("fonts/cooper-bt-light-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Necto Mono";
+  src: url("fonts/NectoMono-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Stellschrauben (hier alles anpassen) ===== */
+:root {
+  /* Schrift: nur EINE der beiden Zeilen aktiv lassen, die andere auskommentieren (Zeile markieren + Cmd + Shift + 7) */
+  --font: "Necto Mono", monospace;
+  /* --font: "Cooper BT", serif; */
+  /* --font: "Compagnon", "Uncut Sans", sans-serif; */
+  /* --font: "Uncut Sans", "Helvetica Neue", Arial, sans-serif; */
+
+  --bg: #000000;
+  --fg: #ffffff;            /* Schriftfarbe Menü oben: Weiß */
+  --fg-text: #c4c4c4;       /* Schriftfarbe unter den Projekten: helles Grau */
+
+  --size-text: 14px;       /* Schriftgröße für alles: Menü, Projektzeile, ausgeklappter Text */
+  --line: 1.45;             /* Zeilenabstand (1.45 × Schriftgröße) */
+
+  --edge: 16px;             /* Abstand zum Rand – für Menü, Bilder und Text gleich */
+
+  --gap-small: 10px;        /* Bild -> Textzeile */
+  --gap-large: 42px;        /* Textzeile -> nächstes Bild */
+  --gap-top: 90px;          /* Seitenanfang -> erstes Bild */
+
+  --img-height: 620px;      /* Bildhöhe */
+}
+
+/* ===== Grundlagen ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-weight: 400;
+  font-synthesis: none;   /* keine falsche (schräg gezogene) Kursive – nur echte Italic-Dateien */
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+i, em { font-style: italic; }
+::selection { background: var(--fg); color: var(--bg); }
+
+/* ===== Menü ===== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--edge);
+  font-size: var(--size-text);
+  line-height: 1.2;
+  /* kein Hintergrund: nur die Schrift bleibt beim Scrollen stehen */
+  mix-blend-mode: difference;   /* Schrift invertiert sich über hellen Bildstellen */
+  z-index: 10;
+}
+.header .mail { opacity: 1; }
+.header a:hover { opacity: .6; }
+
+/* ===== Projekte ===== */
+main {
+  padding: var(--gap-top) var(--edge);
+}
+
+.project + .project { margin-top: var(--gap-large); }
+
+.gallery {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.gallery img,
+.gallery video {
+  display: none;
+  height: var(--img-height);
+  max-height: 80vh;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.gallery .active { display: block; }
+
+/* Pfeil-Cursor bei mehreren Bildern */
+.gallery.multi.left  { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M26 16H6M14 8l-8 8 8 8' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, w-resize; }
+.gallery.multi.right { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M6 16h20M18 8l8 8-8 8' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, e-resize; }
+
+.caption {
+  color: var(--fg-text);
+  margin-top: var(--gap-small);
+  font-size: var(--size-text);
+  line-height: var(--line);
+}
+.caption .toggle {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0 0 0 .2em;
+}
+
+/* ===== Ausklapptext ===== */
+.info {
+  color: var(--fg-text);
+  display: grid;
+  grid-template-rows: 0fr;           /* zu */
+  transition: grid-template-rows .45s ease;
+  font-size: var(--size-text);
+  line-height: var(--line);
+  max-width: 70ch;                   /* Textbreite: höchstens 70 Zeichen pro Zeile */
+  text-align: left;
+}
+.info.open { grid-template-rows: 1fr; } /* auf */
+.info-inner { overflow: hidden; }
+.info-inner p { padding-top: calc(var(--line) * 1em); }  /* genau eine Leerzeile Abstand zur Projektzeile */
+
+/* ===== Handy ===== */
+@media (max-width: 700px) {
+  :root {
+    --edge: 12px;
+    --gap-top: 80px;
+    --img-height: auto;
+  }
+  .gallery img, .gallery video { width: 100%; height: auto; max-height: none; }
+}
+
+/* Videos: keinen Start-Knopf anzeigen */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button { display: none !important; }
+
+/* Ausnahme: Textzeile näher ans Bild (z. B. wenn die Bilder unten einen schwarzen Rand haben).
+   Im HTML bei der Textzeile class="caption closer" schreiben. */
+.caption.closer { margin-top: 5px; }
+
+/* Zwei Bilder nebeneinander (zählen in der Galerie als ein Bild).
+   Im HTML: <div class="pair active"> mit zwei <img> darin. */
+.gallery .pair.active { display: flex; gap: 8px; align-items: flex-start; }   /* 8px ≈ 2 mm Abstand, oben bündig */
+.gallery .pair img { display: block; }
+.gallery .pair img.half { height: calc(var(--img-height) / 2); }   /* halb so hoch: class="half" */
