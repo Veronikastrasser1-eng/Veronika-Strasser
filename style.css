@@ -61,7 +61,7 @@
   --fg: #ffffff;            /* Schriftfarbe Menü oben: Weiß */
   --fg-text: #c4c4c4;       /* Schriftfarbe unter den Projekten: helles Grau */
 
-  --size-text: 14px;       /* Schriftgröße für alles: Menü, Projektzeile, ausgeklappter Text */
+  --size-text: 15px;       /* Schriftgröße für alles: Menü, Projektzeile, ausgeklappter Text */
   --line: 1.45;             /* Zeilenabstand (1.45 × Schriftgröße) */
 
   --edge: 16px;             /* Abstand zum Rand – für Menü, Bilder und Text gleich */
@@ -109,7 +109,7 @@ i, em { font-style: italic; }
 
 /* ===== Projekte ===== */
 main {
-  padding: var(--gap-top) var(--edge);
+  padding: var(--gap-top) var(--edge) var(--gap-large);   /* oben: Abstand zum Menü, unten: wie zwischen zwei Projekten */
 }
 
 .project + .project { margin-top: var(--gap-large); }
@@ -140,14 +140,39 @@ main {
   font-size: var(--size-text);
   line-height: var(--line);
 }
+/* Plus / Minus: gezeichnet, genau so hoch wie die Kleinbuchstaben (1ex = Höhe vom "x") */
 .caption .toggle {
+  position: relative;
+  display: inline-block;
+  width: 1ex;
+  height: 1ex;
+  vertical-align: middle;   /* Mitte des Zeichens = Mitte der Kleinbuchstaben */
+  margin-left: .2em;
+  padding: 0;
   background: none;
   border: 0;
-  color: inherit;
   font: inherit;
+  color: transparent;   /* das Zeichen im Code bleibt unsichtbar, man sieht nur die Striche */
+  overflow: hidden;
   cursor: pointer;
-  padding: 0 0 0 .2em;
 }
+.caption .toggle::before,
+.caption .toggle::after {
+  content: "";
+  position: absolute;
+  background: var(--fg-text);
+}
+.caption .toggle::before {   /* waagerechter Strich (Minus) */
+  left: 0; right: 0;
+  top: calc(50% - .04em);
+  height: .08em;            /* Strichstärke */
+}
+.caption .toggle::after {    /* senkrechter Strich (macht daraus ein Plus) */
+  top: 0; bottom: 0;
+  left: calc(50% - .04em);
+  width: .08em;             /* Strichstärke */
+}
+.caption .toggle.open::after { display: none; }   /* ausgeklappt: nur Minus */
 
 /* ===== Ausklapptext ===== */
 .info {
@@ -157,7 +182,7 @@ main {
   transition: grid-template-rows .45s ease;
   font-size: var(--size-text);
   line-height: var(--line);
-  max-width: 70ch;                   /* Textbreite: höchstens 70 Zeichen pro Zeile */
+  max-width: 66%;                    /* Textbreite: 2/3 der Seite */
   text-align: left;
 }
 .info.open { grid-template-rows: 1fr; } /* auf */
@@ -187,3 +212,15 @@ video::-webkit-media-controls-start-playback-button { display: none !important; 
 .gallery .pair.active { display: flex; gap: 8px; align-items: flex-start; }   /* 8px ≈ 2 mm Abstand, oben bündig */
 .gallery .pair img { display: block; }
 .gallery .pair img.half { height: calc(var(--img-height) / 2); }   /* halb so hoch: class="half" */
+
+/* Zwei Bilder versetzt und leicht überlappend (z. B. Projekt 5)
+   Im HTML: <div class="collage active"> mit zwei <img> darin.
+   Das zweite Bild liegt rechts versetzt darunter und überdeckt das erste ein kleines Stück. */
+.gallery .collage.active { display: block; width: calc(var(--img-height) * 1.25); max-width: 100%; background: #bababa; }  /* background = Farbe der freien Ecken */  /* Gesamtbreite: zusammen so hoch wie ein normales Bild */
+.gallery .collage img { display: block; width: 66%; height: auto; max-width: none; max-height: none; }   /* Breite jedes Bildes */
+.gallery .collage img + img {
+  position: relative;      /* liegt über dem ersten Bild */
+  margin-left: 34%;        /* wie weit nach rechts versetzt */
+  margin-top: -2.2%;       /* wie stark es nach oben ins erste Bild ragt */
+}
+@media (max-width: 700px) { .gallery .collage.active { width: 100%; } }

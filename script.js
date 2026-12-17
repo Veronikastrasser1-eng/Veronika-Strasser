@@ -8,6 +8,7 @@ document.querySelectorAll(".project").forEach((project) => {
   button.addEventListener("click", () => {
     const open = info.classList.toggle("open");
     button.textContent = open ? "−" : "+";
+    button.classList.toggle("open", open); // Plus wird zu Minus
     button.setAttribute("aria-expanded", String(open));
   });
 });
@@ -57,3 +58,17 @@ const playVideos = () => {
 playVideos();
 window.addEventListener("scroll", playVideos, { once: true });
 window.addEventListener("click", playVideos, { once: true });
+
+// GIFs: jedes Mal von vorne starten, sobald sie ins Bild kommen
+// (beim Hinscrollen und beim Durchklicken der Galerie)
+const restartGif = (img) => {
+  const src = img.src;
+  img.src = "";
+  img.src = src;
+};
+const gifObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) restartGif(entry.target);
+  });
+}, { threshold: 0.1 }); // 0.1 = sobald 10 % des GIFs zu sehen sind
+document.querySelectorAll('img[src$=".gif"]').forEach((img) => gifObserver.observe(img));
