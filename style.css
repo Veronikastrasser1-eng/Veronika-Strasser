@@ -60,6 +60,7 @@
   --bg: #000000;
   --fg: #ffffff;            /* Schriftfarbe Menü oben: Weiß */
   --fg-text: #c4c4c4;       /* Schriftfarbe unter den Projekten: helles Grau */
+  --flash: #555555;         /* Farbe beim Klicken (kurz dunkelgrau) */
 
   --size-text: 15px;       /* Schriftgröße für alles: Menü, Projektzeile, ausgeklappter Text */
   --line: 1.45;             /* Zeilenabstand (1.45 × Schriftgröße) */
@@ -105,7 +106,27 @@ i, em { font-style: italic; }
   z-index: 10;
 }
 .header .mail { opacity: 1; }
+.header .home { color: inherit; text-decoration: none; }   /* Name sieht aus wie normaler Text */
 .header a:hover { opacity: .6; }
+
+/* Projektliste oben rechts */
+.menu { position: relative; text-align: right; }   /* rechtsbündig unter "Projekte" */
+.menu-toggle {
+  background: none; border: 0; padding: 0;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.project-list {
+  display: none;                                   /* zu: unsichtbar */
+  position: absolute; right: 0; top: 100%;         /* hängt unter "Projekte", ohne den Namen zu verschieben */
+  white-space: nowrap;                             /* jeder Titel bleibt in einer Zeile (wichtig fürs Handy) */
+  list-style: none;
+  margin-top: 1.2em;                               /* eine Leerzeile Abstand unter "Projekte" */
+}
+.project-list.open { display: block; }             /* auf: sichtbar */
+.project-list a { color: inherit; text-decoration: none; }
+
+/* Kurzes Aufleuchten beim Klicken */
+.flash { color: var(--flash) !important; --mark-color: var(--flash); }
 
 /* ===== Projekte ===== */
 main {
@@ -113,6 +134,7 @@ main {
 }
 
 .project + .project { margin-top: var(--gap-large); }
+.project { scroll-margin-top: var(--gap-top); }   /* beim Springen aus der Liste: gleicher Abstand zum Menü wie oben */
 
 .gallery {
   position: relative;
@@ -160,7 +182,7 @@ main {
 .caption .toggle::after {
   content: "";
   position: absolute;
-  background: var(--fg-text);
+  background: var(--mark-color, var(--fg-text));
 }
 .caption .toggle::before {   /* waagerechter Strich (Minus) */
   left: 0; right: 0;
@@ -173,6 +195,7 @@ main {
   width: .08em;             /* Strichstärke */
 }
 .caption .toggle.open::after { display: none; }   /* ausgeklappt: nur Minus */
+.caption .toggle.flash { color: transparent !important; }   /* beim Klicken werden nur die Striche grau */
 
 /* ===== Ausklapptext ===== */
 .info {

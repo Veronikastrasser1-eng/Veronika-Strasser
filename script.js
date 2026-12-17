@@ -1,4 +1,33 @@
-// Text ausklappen: + öffnet, − schließt
+// Kurz dunkelgrau aufleuchten, wenn man auf etwas klickt
+const flash = (el) => {
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 300); // 300 = Dauer in Millisekunden
+};
+
+document.querySelector(".mail").addEventListener("click", (e) => flash(e.currentTarget));
+
+// Name oben links: zurück ganz nach oben, wie beim Öffnen der Seite
+document.querySelector(".home").addEventListener("click", (e) => {
+  e.preventDefault();
+  flash(e.currentTarget);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Projektliste oben rechts: "Projekte" klappt die Liste auf und zu
+const menuToggle = document.querySelector(".menu-toggle");
+const projectList = document.querySelector(".project-list");
+menuToggle.addEventListener("click", () => {
+  flash(menuToggle);
+  projectList.classList.toggle("open");
+});
+projectList.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    flash(link);
+    setTimeout(() => projectList.classList.remove("open"), 300); // Liste schließt sich nach dem Klick
+  });
+});
+
+// Text ausklappen: Klick auf das + öffnet, Klick auf das − schließt
 document.querySelectorAll(".project").forEach((project) => {
   const button = project.querySelector(".toggle");
   const info = project.querySelector(".info");
@@ -6,6 +35,7 @@ document.querySelectorAll(".project").forEach((project) => {
 
   button.setAttribute("aria-expanded", "false");
   button.addEventListener("click", () => {
+    flash(button); // nur das Plus wird kurz grau
     const open = info.classList.toggle("open");
     button.textContent = open ? "−" : "+";
     button.classList.toggle("open", open); // Plus wird zu Minus

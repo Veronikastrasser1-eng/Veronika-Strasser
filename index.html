@@ -10,14 +10,25 @@
 
   <!-- Menü -->
   <header class="header">
-    <div>Veronika Strasser <a class="mail" href="mailto:Veronika.strasser1@web.de">(Veronika.strasser1@web.de)</a></div>
-    <!-- <a href="#">Projekte</a> -->
+    <div><a class="home" href="#">Veronika Strasser</a> <a class="mail" href="mailto:Veronika.strasser1@web.de">(Veronika.strasser1@web.de)</a></div>
+    <!-- Projektliste: klappt beim Klick auf "Projekte" auf -->
+    <nav class="menu">
+      <button class="menu-toggle" type="button">Projekte</button>
+      <ul class="project-list">
+        <li><a href="#projekt-1">Eine archivarische Erkundung</a></li>
+        <li><a href="#projekt-2">Only Temporary</a></li>
+        <li><a href="#projekt-3">EKA Open Days Vorschlag</a></li>
+        <li><a href="#projekt-4">BBK Brandenburg Redesign-Vorschlag</a></li>
+        <li><a href="#projekt-5">SUVA Typefoundry Vorschlag</a></li>
+        <li><a href="#projekt-6">Sheltered by words</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main>
 
     <!-- Projekt 1 -->
-    <section class="project">
+    <section class="project" id="projekt-1">
       <div class="gallery">
         <img src="images/projekt-1/01.jpg" alt="" class="active">
         <img loading="lazy" src="images/projekt-1/02.jpg" alt="">
@@ -29,11 +40,11 @@
       </div>
       <p class="caption closer"><i>Eine archivarische Erkundung</i> (Publikation, 2023) <button class="toggle" type="button">+</button></p>
       <div class="info">
-        <div class="info-inner"><p>Im Mittelpunkt dieser Publikation steht der gleichnamige Film von Rosa von Praunheim. Das Projekt entstand in Zusammenarbeit mit dem Schwulen Museum Berlin, aus dessen Archiv das Material stammt. Als der Film 1971 erschien, war Homosexualität zwischen Männern in der Bundesrepublik erst seit Kurzem teilweise straffrei. Entsprechend groß waren Kritik und Aufsehen. Viele dieser Reaktionen, vor allem Zeitungsausschnitte, nehmen einen großen Teil des Buchs ein. Mir war wichtig, dass sie als Dokumente erkennbar bleiben und nicht durch die Gestaltung verfremdet werden. In den übrigen Teilen greifen starke Kontraste, fette Schriften und gezielt eingesetzte Farben die provokante Haltung des Films auf und gliedern die Inhalte.</p></div>
+        <div class="info-inner"><p>Im Mittelpunkt dieser Publikation steht der gleichnamige Film von Rosa von Praunheim. Das Projekt entstand in Zusammenarbeit mit dem Schwulen Museum Berlin, aus dessen Archiv das Material stammt. Als der Film 1971 erschien, war Homosexualität zwischen Männern in der Bundesrepublik erst seit Kurzem teilweise straffrei. Entsprechend groß waren Kritik und Aufsehen. Viele dieser Reaktionen, vor allem Zeitungsausschnitte, nehmen einen großen Teil des Buchs ein. Sie bleiben unverändert, damit der Bezug zum Archiv erhalten bleibt. In den übrigen Teilen greifen starke Kontraste, fette Schriften und gezielt eingesetzte Farben die provokante Haltung des Films auf und gliedern die Inhalte.</p></div>
       </div>
     </section>
     <!-- Projekt 2 -->
-    <section class="project">
+    <section class="project" id="projekt-2">
       <div class="gallery">
         <img src="images/projekt-2/01.jpg" alt="" class="active">
         <img loading="lazy" src="images/projekt-2/02.jpg" alt="">
@@ -42,25 +53,25 @@
         <img loading="lazy" src="images/projekt-2/05.jpg" alt="">
         <img loading="lazy" src="images/projekt-2/06.jpg" alt="">
       </div>
-      <p class="caption"><i>Only Temporary</i> (Ausstellung, 2026) <button class="toggle" type="button">+</button></p>
+      <p class="caption"><i>Only Temporary</i> (Ausstellungsgrafik, 2026) <button class="toggle" type="button">+</button></p>
       <div class="info">
-        <div class="info-inner"><p></p></div>
+        <div class="info-inner"><p>Eine Ausstellung am Meer, die ich gemeinsam mit Kommiliton*innen der EKA Tallinn organisiert habe. Die Arbeiten veränderten sich im Laufe einer Woche, lösten sich auf oder existierten nur für kurze Zeit. Mithilfe einer Karte im Flyer konnte man sie entlang der Küste finden.</p></div>
       </div>
     </section>
     <!-- Projekt 3 -->
-    <section class="project">
+    <section class="project" id="projekt-3">
       <div class="gallery">
         <img loading="lazy" src="images/projekt-3/01.gif" alt="" class="active">
         <img loading="lazy" src="images/projekt-3/02.gif" alt="">
         <img loading="lazy" src="images/projekt-3/03.jpg" alt="">
       </div>
-      <p class="caption"><i>EKA Open Days Kampagnenvorschlag</i> (Identität und Animation, 2026) <button class="toggle" type="button">+</button></p>
+      <p class="caption"><i>EKA Open Days Vorschlag</i> (Kampagne, 2026) <button class="toggle" type="button">+</button></p>
       <div class="info">
-        <div class="info-inner"><p></p></div>
+        <div class="info-inner"><p>Ein Vorschlag für die visuelle Identität der EKA Open Days, den ich gemeinsam mit Panna Becker entwickelt habe. Bei der jährlichen Veranstaltung im Februar können Studieninteressierte die Kunstakademie durch Führungen, Workshops und Vorträge kennenlernen. Die meisten von ihnen sind Schüler*innen, es kommen aber auch Bachelorabsolvent*innen und Eltern. Das Design soll einen ersten Blick hinter die Türen der Akademie ermöglichen und so Berührungsängste abbauen.</p></div>
       </div>
     </section>
     <!-- Projekt 4 -->
-    <section class="project">
+    <section class="project" id="projekt-4">
       <div class="gallery">
         <img loading="lazy" src="images/projekt-4/01.jpg" alt="" class="active">
         <img loading="lazy" src="images/projekt-4/02.jpg" alt="">
@@ -68,26 +79,26 @@
         <img loading="lazy" src="images/projekt-4/04.jpg" alt="">
         <img loading="lazy" src="images/projekt-4/05.jpg" alt="">
       </div>
-      <p class="caption"><i>BBK Brandenburg Vorschlag Redesign</i> (Identität, 2024) <button class="toggle" type="button">+</button></p>
+      <p class="caption"><i>BBK Brandenburg Redesign-Vorschlag</i> (Identität, 2024) <button class="toggle" type="button">+</button></p>
       <div class="info">
-        <div class="info-inner"><p></p></div>
+        <div class="info-inner"><p>Ein Entwurf für das Erscheinungsbild des BBK Brandenburg. In Gesprächen mit dem Vorstand ging es darum, wie sich der Verband zeigen möchte. Er sollte kreativ, divers, offen und interdisziplinär wirken und »über den Kreis der Mitglieder hinaus« gehen. Grundlage des Designs ist die Spirale. Sie findet sich überall in der Natur, vom Fingerabdruck bis zur Milchstraße, und steht so für die Spannweite, in der Kunst stattfindet. Als Form aus der Natur passt sie außerdem zu Brandenburg mit seinen großen Landschaften wie dem Spreewald und der Seenplatte.</p></div>
       </div>
     </section>
     <!-- Projekt 5 -->
-    <section class="project">
+    <section class="project" id="projekt-5">
       <div class="gallery">
         <div class="collage active">
           <img src="images/projekt-5/01-02.gif" alt="">
           <img src="images/projekt-5/03.gif" alt="">
         </div>
       </div>
-      <p class="caption"><i>SUVA Typefoundry Vorschlag Redesign</i> (Website, 2026) <button class="toggle" type="button">+</button></p>
+      <p class="caption"><i>SUVA Typefoundry Vorschlag</i> (Website-Skizze, 2026) <button class="toggle" type="button">+</button></p>
       <div class="info">
-        <div class="info-inner"><p></p></div>
+        <div class="info-inner"><p>Die Startseite ist wie ein Ausstellungsraum aufgebaut, in dem man durch alle Schriften scrollen kann. Sie sind zufällig angeordnet und werden bei jedem Neuladen neu gemischt, sodass immer andere Kombinationen entstehen. Beim Scrollen laufen rechts Name und Gestalter*in der jeweiligen Schrift mit. Wie bei Kunstwerken stehen die Gestalter*innen so direkt neben ihrer Arbeit, statt erst im Kleingedruckten aufzutauchen. Auf der Seite Typefaces gibt es eine Übersicht und eine Suchfunktion, mit der man jede Schrift schnell über ihren Namen findet.</p></div>
       </div>
     </section>
     <!-- Projekt 6 -->
-    <section class="project">
+    <section class="project" id="projekt-6">
       <div class="gallery">
         <img loading="lazy" src="images/projekt-6/01.jpg" alt="" class="active">
         <img loading="lazy" src="images/projekt-6/02.jpg" alt="">
@@ -96,9 +107,9 @@
         <img loading="lazy" src="images/projekt-6/05.jpg" alt="">
         <img loading="lazy" src="images/projekt-6/06.jpg" alt="">
       </div>
-      <p class="caption"><i>Sheltered by words</i> (Editorial, 2026) <button class="toggle" type="button">+</button></p>
+      <p class="caption"><i>Sheltered by words</i> (Heftreihe und Poster, 2024) <button class="toggle" type="button">+</button></p>
       <div class="info">
-        <div class="info-inner"><p></p></div>
+        <div class="info-inner"><p>Eine dreiteilige Heftserie über die Geheimsprachen Polari, Oshi-Deutsch und Nüshu. Mit ihnen konnten sich marginalisierte Gruppen verständigen, ohne Ausgrenzung oder Verfolgung fürchten zu müssen. So entstand ein geschützter Raum für Identität und Gemeinschaft. Jedes Heft behandelt eine Sprache und enthält ein eingelegtes Poster mit längeren Textbeispielen. Die Serie war 2024 in einer Ausstellung zum Further Reading Symposium an der FH Potsdam zu sehen, das sich mit Sprache als Mittel der Inklusion beschäftigte.</p></div>
       </div>
     </section>
 
