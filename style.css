@@ -210,7 +210,7 @@ main {
   transition: grid-template-rows .45s ease;
   font-size: var(--size-text);
   line-height: var(--line);
-  max-width: 66%;                    /* Textbreite: 2/3 der Seite */
+  max-width: min(66%, 85ch);         /* Textbreite: 2/3 der Seite, aber höchstens 85 Zeichen pro Zeile */
   text-align: left;
 }
 .info.open { grid-template-rows: 1fr; } /* auf */
