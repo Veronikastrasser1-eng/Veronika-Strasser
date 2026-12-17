@@ -126,6 +126,9 @@ i, em { font-style: italic; }
 .project-list.open { display: block; }             /* auf: sichtbar */
 .project-list a { color: inherit; text-decoration: none; }
 
+/* Liste offen: am Handy wird die ganze Seite antippbar, um die Liste zu schließen (braucht das iPhone) */
+@media (hover: none) { .menu-open { cursor: pointer; min-height: 100vh; } }
+
 /* Kurzes Aufleuchten beim Klicken */
 .flash { color: var(--flash) !important; --mark-color: var(--flash); }
 

@@ -23,10 +23,25 @@ const showList = (open) => {
 };
 menuToggle.addEventListener("click", () => showList(!projectList.classList.contains("open")));
 projectList.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault(); // sonst bleibt "#projekt-3" in der Adresse und man landet beim Neuladen immer wieder dort
+    document.querySelector(link.getAttribute("href")).scrollIntoView();
     flash(link);
     setTimeout(() => showList(false), 300); // Liste schließt sich nach dem Klick
   });
+});
+
+// Liste offen: ein Klick irgendwo außerhalb der Projektzeilen schließt sie
+document.addEventListener("click", (e) => {
+  if (!projectList.classList.contains("open")) return;
+  if (e.target.closest(".menu-toggle, .project-list a")) return;
+  showList(false);
+  if (e.target.closest("main")) e.stopPropagation(); // dieser Klick soll kein Bild weiterblättern und keinen Text ausklappen
+}, true);
+
+// Steht noch ein "#projekt-…" in der Adresse, wird es nach dem Laden entfernt
+window.addEventListener("load", () => {
+  if (location.hash) history.replaceState(null, "", location.pathname);
 });
 
 // Text ausklappen: Klick auf das + öffnet, Klick auf das − schließt
