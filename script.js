@@ -16,14 +16,16 @@ document.querySelector(".home").addEventListener("click", (e) => {
 // Projektliste oben rechts: "Projekte" klappt die Liste auf und zu
 const menuToggle = document.querySelector(".menu-toggle");
 const projectList = document.querySelector(".project-list");
-menuToggle.addEventListener("click", () => {
-  flash(menuToggle);
-  projectList.classList.toggle("open");
-});
+const showList = (open) => {
+  projectList.classList.toggle("open", open);
+  menuToggle.classList.toggle("flash", open); // "Projekte" bleibt grau, solange die Liste offen ist
+  document.body.classList.toggle("menu-open", open); // Handy: Seite dahinter wird dunkler (siehe style.css)
+};
+menuToggle.addEventListener("click", () => showList(!projectList.classList.contains("open")));
 projectList.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     flash(link);
-    setTimeout(() => projectList.classList.remove("open"), 300); // Liste schließt sich nach dem Klick
+    setTimeout(() => showList(false), 300); // Liste schließt sich nach dem Klick
   });
 });
 
