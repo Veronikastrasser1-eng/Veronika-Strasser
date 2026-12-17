@@ -43,18 +43,32 @@ document.querySelectorAll(".project").forEach((project) => {
   });
 });
 
+// Alle Bilder in einem Galerie-Schritt (ein einzelnes Bild oder mehrere in einem div)
+const imagesIn = (item) => (item.tagName === "IMG" ? [item] : [...item.querySelectorAll("img")]);
+
+// GIF von vorne starten
+const restartGif = (img) => {
+  const src = img.src;
+  img.src = "";
+  img.src = src;
+};
+
 // Galerie: linke Bildhälfte = zurück, rechte Bildhälfte = weiter
 document.querySelectorAll(".gallery").forEach((gallery) => {
   const items = gallery.children; // jedes Bild, Video oder Bildpaar ist ein Schritt der Galerie
   if (items.length < 2) return;
   gallery.classList.add("multi");
 
-  let index = 0;
+  let index = 0;  // Bild, das gerade zu sehen ist
+  let wanted = 0; // Bild, das als Nächstes kommen soll
 
   // Liegt die Maus in der linken Hälfte des gerade sichtbaren Bildes?
+  // (Lädt das Bild noch, hat es keine Breite: dann gilt die Breite vom Bild davor.)
+  let box;
   const isLeft = (e) => {
     const r = items[index].getBoundingClientRect();
-    return e.clientX - r.left < r.width / 2;
+    if (r.width > 0 || !box) box = r;
+    return e.clientX - box.left < box.width / 2;
   };
 
   // Pfeil passend zur Bildhälfte anzeigen
@@ -66,11 +80,35 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
 
   gallery.addEventListener("mousemove", updateArrow);
 
-  gallery.addEventListener("click", (e) => {
-    const step = isLeft(e) ? -1 : 1; // zuerst messen, solange das Bild noch sichtbar ist
+  // Alle Bilder der Galerie schon laden, bevor man zu ihr scrollt, damit der Klick sofort reagiert
+  new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    gallery.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+  }, { rootMargin: "100%" }).observe(gallery); // 100% = eine Bildschirmhöhe vorher
+
+  gallery.addEventListener("click", async (e) => {
+    const step = isLeft(e) ? -1 : 1;
+    const next = (wanted + step + items.length) % items.length;
+    wanted = next;
+
+    const loaded = Promise.all(imagesIn(items[next]).map((img) => {
+      img.loading = "eager";
+      if (img.complete && img.src.endsWith(".gif")) restartGif(img);
+      return img.decode().catch(() => {});
+    }));
+
+    // Kurz auf das neue Bild warten, damit nichts schwarz aufblitzt.
+    // Nach spätestens 200 Millisekunden geht es aber auf jeden Fall weiter.
+    await Promise.race([loaded, new Promise((done) => setTimeout(done, 200))]);
+    if (wanted !== next) return; // inzwischen wurde schon weitergeklickt
+
+    // Höhe festhalten, bis das neue Bild da ist, damit nichts zusammenklappt
+    gallery.style.minHeight = gallery.offsetHeight + "px";
+    loaded.then(() => { if (wanted === next) gallery.style.minHeight = ""; });
+
     items[index].classList.remove("active");
     if (items[index].tagName === "VIDEO") items[index].pause();
-    index = (index + step + items.length) % items.length;
+    index = next;
     items[index].classList.add("active");
     if (items[index].tagName === "VIDEO") items[index].play();
     updateArrow(e); // neues Bild kann breiter/schmaler sein -> Pfeil sofort anpassen
@@ -89,16 +127,17 @@ playVideos();
 window.addEventListener("scroll", playVideos, { once: true });
 window.addEventListener("click", playVideos, { once: true });
 
-// GIFs: jedes Mal von vorne starten, sobald sie ins Bild kommen
-// (beim Hinscrollen und beim Durchklicken der Galerie)
-const restartGif = (img) => {
-  const src = img.src;
-  img.src = "";
-  img.src = src;
-};
+// GIFs: jedes Mal von vorne starten, sobald man zu ihnen scrollt
 const gifObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) restartGif(entry.target);
+    const gallery = entry.target;
+    if (!entry.isIntersecting) return;
+    gallery.querySelectorAll('img.active[src$=".gif"], .active img[src$=".gif"]').forEach((img) => {
+      if (!img.complete) return; // lädt noch, startet also sowieso von vorne
+      gallery.style.minHeight = gallery.offsetHeight + "px"; // Höhe festhalten, damit nichts zusammenklappt
+      restartGif(img);
+      img.decode().catch(() => {}).then(() => (gallery.style.minHeight = ""));
+    });
   });
-}, { threshold: 0.1 }); // 0.1 = sobald 10 % des GIFs zu sehen sind
-document.querySelectorAll('img[src$=".gif"]').forEach((img) => gifObserver.observe(img));
+}, { threshold: 0.1 }); // 0.1 = sobald 10 % der Galerie zu sehen sind
+document.querySelectorAll(".gallery").forEach((gallery) => gifObserver.observe(gallery));
