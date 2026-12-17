@@ -220,6 +220,7 @@ main {
     --img-height: auto;
   }
   .gallery img, .gallery video { width: 100%; height: auto; max-height: none; }
+  .info { max-width: 100%; }   /* Text auf dem Handy über die ganze Breite */
 }
 
 /* Videos: keinen Start-Knopf anzeigen */
